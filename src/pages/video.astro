@@ -14,29 +14,27 @@ const films = await read('films');
     <br />
     {
       films.videos.map((v) => (
-        <div class="plyr__video-embed" data-plyr>
-          <iframe
-            src={`https://player.vimeo.com/video/${v.vimeoId}?loop=false&byline=false&portrait=false&title=false&speed=true&transparent=0&gesture=media`}
-            title={v.title}
-            allowfullscreen
-            allow="autoplay; fullscreen; picture-in-picture"
-            loading="lazy"
-          />
-        </div>
+        <mux-player
+          playback-id={v.muxPlaybackId}
+          stream-type="on-demand"
+          metadata-video-title={v.title}
+          aria-label={v.title}
+          preload="metadata"
+        />
       ))
     }
   </div>
 </Layout>
 
 <style>
-  .container :global(.plyr) {
+  mux-player {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
     margin-bottom: 30px;
   }
 </style>
 
 <script>
-  import Plyr from 'plyr';
-  import 'plyr/dist/plyr.css';
-
-  document.querySelectorAll<HTMLElement>('[data-plyr]').forEach((el) => new Plyr(el));
+  import '@mux/mux-player';
 </script>

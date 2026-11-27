@@ -28,9 +28,8 @@ node scripts/style-snapshot.mjs <url> shots/before.json   # before/after any CSS
 node scripts/style-diff.mjs shots/before.json shots/after.json
 ```
 
-Expected noise in `findings.txt`: `/video` 401s from `challenges.cloudflare.com` / `player.vimeo.com`
-(Vimeo blocks headless browsers) and `/contact` `requestStorageAccess` + a `forEach` pageerror (HoneyBook).
-Anything else is real.
+Expected noise in `findings.txt`: `/contact` `requestStorageAccess` + a `forEach` pageerror (HoneyBook).
+Anything else is real. Films stream from Mux (`<mux-player>`, playback IDs in `films.yaml`), not Vimeo.
 
 ## Gotchas
 

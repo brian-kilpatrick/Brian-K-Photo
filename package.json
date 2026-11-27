@@ -16,10 +16,10 @@
     "@keystatic/astro": "^6.0.0",
     "@keystatic/core": "^0.6.9",
     "@markdoc/markdoc": "^0.4.0",
+    "@mux/mux-player": "^3.14.1",
     "@types/node": "^26.6.5",
     "astro": "^7.3.8",
     "photoswipe": "^5.4.4",
-    "plyr": "^3.8.5",
     "react": "^19.3.0",
     "react-dom": "^19.3.0"
   },
